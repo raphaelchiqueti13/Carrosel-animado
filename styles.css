@@ -1,0 +1,373 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #000;
+    color: #eee;
+}
+
+header {
+    width: 100%;
+    max-width: 80%;
+    margin: auto;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+    
+}
+
+header a {
+    color: #eee;
+    margin-right: 40px;
+    text-decoration: none;
+    border: none; 
+  outline: none;
+  transition: transform 0.3s ease;
+}
+
+header a:hover {
+ 
+    transform: translateY(-5px) scale(1.1); 
+    transition: all 0.3s ease;
+    text-shadow: 0 2px 5px rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
+
+.container {
+    height: 100vh;
+    width: 100vw;
+    margin-top: -50px; 
+    overflow: hidden;
+    position: relative;
+}
+
+.container .list .list-item {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+}
+
+
+.container .list .list-item img {
+    width: 100%;
+    height: 100%; 
+    object-fit: cover; 
+    filter: brightness(50%);
+    image-rendering: high-quality;
+}
+
+
+.container .list .list-item .content {
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 100%;
+    max-width: 80%;
+  
+}
+
+.container .list .list-item .title {
+    font-size: 5em;
+    font-weight: bold;
+    line-height: 1.3em;
+    text-shadow: 0px 5px 10px #000;
+}
+
+
+
+
+.container .list .list-item .buttons {
+    position: absolute;
+    top: 40%; 
+    left: 10%;
+    display: grid;
+    grid-template-columns: repeat(2,150px);
+    grid-template-rows: 50px;
+    gap: 10px;
+    
+}
+
+.container .list .list-item .description {
+
+    
+    text-shadow: 0px 5px 30px #0004;
+}
+
+
+
+.container .list .list-item .buttons button{
+
+    border: none;
+    letter-spacing: 3px;
+    background-color: #eee;
+    font-weight: 500;
+    cursor: pointer;
+    text-transform: uppercase;
+
+
+
+}
+
+
+.container .list .list-item .buttons button:nth-child(2) {
+    background-color: transparent ;
+    border: 1px solid #fff;
+    color: #fff 
+}
+
+
+.container .list .list-item .buttons button:hover{
+
+
+    background-color: transparent;
+    border: 1px solid #eee;
+    color: #eee;
+    transition: 0.7s ;
+}
+
+
+.container .list .list-item .buttons button:nth-child(2):hover{
+
+background-color: #eee;
+    color: #000000;
+    transition: 0.7s ;
+}
+    
+
+
+.thumbnail {
+    position: absolute;
+    bottom: 50px; 
+    left: 55%;   
+    width: max-content; 
+    z-index: 100;
+    display: flex; 
+    gap: 20px;     
+    filter: brightness(80%);
+   
+  cursor: pointer;
+    
+}
+
+
+
+
+
+
+.thumbnail .thumb-item {
+    width: 150px;  
+    height: 220px;  
+    position: relative;
+    transition: all 0.3s ease-in-out;
+}
+
+.thumbnail .thumb-item:hover {
+
+
+    
+  transform: translateY(-8px);
+  
+ 
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+
+
+}
+
+
+
+.thumbnail .thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    border-radius: 20px; 
+}
+
+
+.thumbnail .thumb-item .content {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    color: #fff;
+}
+
+
+.thumbnail .thumb-item .content h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.thumbnail .thumb-item .content p {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.arrows {
+    position: absolute;
+    top:83%; 
+    right: 74%; 
+    width: 300px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    
+  
+}
+
+.arrows button{
+
+
+    border-radius: 10px;
+    border: none;
+    padding: 12px 17px;
+    background-color: #eee4;
+    color: #eee;
+    cursor:pointer;
+    font-weight: 700;
+    font-size: 1.3em;
+    transition: all 0.3s ease
+}
+
+.arrows button:hover{
+
+
+    background-color: #eee;
+    color: #000;
+    transform: scale(1.1);
+}
+
+
+.container.next .thumbnail {
+    animation: effectNextThumb 0.5s linear 1 forwards;
+}
+
+@keyframes effectNextThumb {
+    from {
+        transform: translateX(150px);
+    }
+   
+}
+
+.container.next .thumbnail .thumb-item:nth-last-child(1) {
+    animation: effectLastThumb 0.5s linear 1 forwards;
+}
+
+@keyframes effectLastThumb {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 150px;
+        opacity: 1;
+    }
+}
+
+
+.container .list .list-item:nth-last-child(1) .content .title,
+.container .list .list-item:nth-last-child(1) .content .description,
+.container .list .list-item:nth-last-child(1) .content .buttons{
+
+transform: translateY(50px);
+filter: blur(20px);
+opacity: 0;
+animation: showContent 0.4s 1s linear forwards;
+
+}
+
+
+@keyframes showContent {
+    
+    to{
+
+
+        transform: translateY(0);
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+
+.container .list .list-item:nth-last-child(1) .content .title{
+
+
+    animation-delay: 1s;
+}
+
+
+.container .list .list-item:nth-last-child(1) .content .description{
+
+
+    animation-delay: 1s;
+}
+
+.container .list .list-item:nth-last-child(1) .content .buttons{
+
+
+    animation-delay: 2s;
+}
+
+
+.container.next .list .list-item:nth-last-child(1) img{
+
+width: 150px;
+height: 220px;
+position: absolute;
+bottom: 50px;
+left: 50%;
+border-radius: 30px;
+
+animation: showImage 0.5s linear 1 forwards;
+
+}
+
+@keyframes showImage {
+    
+
+    to{
+
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+}
+
+
+
+
+.container.back .list .list-item:nth-child(2) img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    animation: hideImage 0.5s linear 1 forwards;
+}
+
+@keyframes hideImage {
+    from {
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+    to {
+        width: 150px;
+        height: 220px;
+        left: 55%;
+        bottom: 50px;
+        border-radius: 20px;
+    }
+}
